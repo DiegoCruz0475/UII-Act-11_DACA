@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Producto | Joyería Elegance{% endblock %}
+{% block contenido %}
+
+<h2 class="alert-message">¿Estás seguro de que quieres borrar el producto "{{ producto.nombre }}"?</h2>
+<p class="alert-description">Esta acción es irreversible y eliminará todos los datos asociados al producto.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar Producto</button>
+        <a href="{% url 'app_productos:detalle_producto' producto.pk %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

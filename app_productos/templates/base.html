@@ -1,0 +1,33 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Joyería Elegance{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon"> {# Opcional: añade un favicon #}
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <h1><a href="{% url 'app_productos:listar_productos' %}">💎 Joyería Elegance</a></h1>
+            <nav class="main-nav">
+                <a href="{% url 'app_productos:listar_productos' %}">📦 Productos</a>
+                <a href="{% url 'app_productos:crear_producto' %}">➕ Nuevo Producto</a>
+                <a href="{% url 'app_productos:listar_proveedores' %}">🤝 Proveedores</a>
+                <a href="{% url 'app_productos:crear_proveedor' %}">➕ Nuevo Proveedor</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block contenido %}{% endblock %}
+        </main>
+
+        <footer class="main-footer">
+            <p>© 2025 Joyería Elegance - Aplicación educativa de Django</p>
+        </footer>
+    </div>
+</body>
+</html>

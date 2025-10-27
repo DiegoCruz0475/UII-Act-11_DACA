@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block titulo %}Proveedores | Joyería Elegance{% endblock %}
+{% block contenido %}
+
+<div class="page-header">
+    <h2>Proveedores Registrados</h2>
+    <a href="{% url 'app_productos:crear_proveedor' %}" class="btn btn-primary">+ Registrar Proveedor</a>
+</div>
+<ul class="item-grid">
+    {% for proveedor in proveedores %}
+    <li class="item-card">
+        <a href="{% url 'app_productos:detalle_proveedor' proveedor.pk %}">
+            <div class="item-placeholder">🤝</div> {# Icono de proveedor #}
+            <h3>{{ proveedor.nombre }}</h3>
+            <p class="item-category">{{ proveedor.tipo_suministro }}</p>
+            <p class="item-contact">{{ proveedor.telefono }}</p>
+            <p class="item-contact">{{ proveedor.correo }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-items">No hay proveedores registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

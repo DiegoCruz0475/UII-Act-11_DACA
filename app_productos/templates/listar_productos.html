@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titulo %}Productos | Joyería Elegance{% endblock %}
+{% block contenido %}
+
+<div class="page-header">
+    <h2>Catálogo de Productos</h2>
+    <a href="{% url 'app_productos:crear_producto' %}" class="btn btn-primary">+ Agregar Producto</a>
+</div>
+<ul class="item-grid">
+    {% for producto in productos %}
+    <li class="item-card">
+        <a href="{% url 'app_productos:detalle_producto' producto.pk %}">
+            {% if producto.foto %}
+            <img src="{{ producto.foto.url }}" alt="Foto de {{ producto.nombre }}" class="item-img">
+            {% else %}
+            <div class="item-placeholder">💍</div>
+            {% endif %}
+            <h3>{{ producto.nombre }}</h3>
+            <p class="item-category">{{ producto.tipo }} - {{ producto.material }}</p>
+            <p class="item-price">{{ producto.precio|floatformat:2 }} €</p>
+            <p class="item-stock">Stock: {{ producto.stock }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-items">No hay productos registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

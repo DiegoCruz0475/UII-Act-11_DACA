@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Proveedor | Joyería Elegance{% endblock %}
+{% block contenido %}
+
+<h2 class="alert-message">¿Estás seguro de que quieres borrar al proveedor "{{ proveedor.nombre }}"?</h2>
+<p class="alert-description">Si borras este proveedor, los productos asociados a él perderán la referencia al proveedor.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar Proveedor</button>
+        <a href="{% url 'app_productos:detalle_proveedor' proveedor.pk %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

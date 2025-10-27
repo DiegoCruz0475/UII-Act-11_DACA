@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ producto.nombre }} | Joyería Elegance{% endblock %}
+{% block contenido %}
+
+<article class="item-detail">
+    <div class="item-banner">
+        {% if producto.foto %}
+        <img src="{{ producto.foto.url }}" alt="Foto de {{ producto.nombre }}" class="detail-photo">
+        {% else %}
+        <div class="detail-placeholder">💍</div>
+        {% endif %}
+        <div class="item-info">
+            <h1>{{ producto.nombre }}</h1>
+            <h3>{{ producto.tipo }} ({{ producto.material }})</h3>
+            <p class="price-display">{{ producto.precio|floatformat:2 }} €</p>
+            <p class="stock-display">Stock disponible: {{ producto.stock }} unidades</p>
+            {% if producto.proveedor %}
+            <p>Proveedor: <a href="{% url 'app_productos:detalle_proveedor' producto.proveedor.pk %}">{{ producto.proveedor.nombre }}</a></p>
+            {% else %}
+            <p>Proveedor: No asignado</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_productos:editar_producto' producto.pk %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_productos:borrar_producto' producto.pk %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+</article>
+{% endblock %}
